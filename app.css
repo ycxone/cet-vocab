@@ -686,12 +686,96 @@ select {
 .foot-actions { display: flex; gap: 8px; }
 .foot-actions .ghost { padding: 6px 12px; font-size: 12px; border-radius: 9px; }
 
-@media (max-width: 640px) {
-  .app { padding: 18px 12px 28px; }
-  .stage { padding: 22px 16px 26px; }
-  .modes { grid-template-columns: 1fr 1fr; }
-  .options { grid-template-columns: 1fr; }
-  .card { height: 220px; }
-  .wb-row { grid-template-columns: 100px 1fr; }
-  .wb-row .wb-miss { grid-column: 1 / -1; text-align: left; }
+/* ---------- 电脑版：宽屏 ---------- */
+@media (min-width: 1150px) {
+  .app { max-width: 1000px; }
+  .stage { padding: 40px 40px 44px; }
+  .card { height: 300px; }
+  .options { gap: 14px; }
 }
+
+/* ---------- 手机版（JS 按屏幕宽度加 .is-mobile，也可用 ?m=1 强制） ---------- */
+body.is-mobile { font-size: 15px; -webkit-tap-highlight-color: transparent; }
+
+body.is-mobile .app {
+  padding: 12px 10px calc(12px + env(safe-area-inset-bottom));
+  gap: 10px;
+  max-width: 100%;
+}
+
+body.is-mobile .brand { gap: 9px; }
+body.is-mobile .brand-mark { width: 34px; height: 34px; font-size: 16px; border-radius: 10px; }
+body.is-mobile .brand-text h1 { font-size: 15.5px; }
+body.is-mobile .brand-text p { font-size: 11px; }
+body.is-mobile .tabs { padding: 3px; }
+body.is-mobile .tab { padding: 6px 12px; font-size: 13px; }
+
+body.is-mobile .modes { grid-template-columns: 1fr 1fr; gap: 8px; }
+body.is-mobile .mode { min-height: 54px; padding: 8px 12px; border-radius: 12px; }
+body.is-mobile .mode .mode-name { font-size: 14.5px; }
+body.is-mobile .mode .mode-desc { font-size: 11px; }
+
+body.is-mobile .panel { border-radius: 18px; }
+body.is-mobile .statsbar { padding: 8px 13px; gap: 9px; font-size: 11px; }
+body.is-mobile .statsbar .stat { white-space: nowrap; }
+body.is-mobile .statsbar .select-wrap { margin-left: auto; }
+body.is-mobile .statsbar .check { font-size: 11px; }
+
+body.is-mobile .stage { padding: 14px 13px 22px; }
+body.is-mobile .prompt { padding: 4px 0 0; }
+body.is-mobile .prompt-word { font-size: clamp(34px, 10vw, 44px); }
+body.is-mobile .prompt-zh { font-size: 19px; }
+body.is-mobile .prompt-hint { font-size: 11px; }
+
+body.is-mobile .options { grid-template-columns: 1fr; gap: 10px; }
+body.is-mobile .option {
+  min-height: 54px;
+  padding: 15px 15px;
+  font-size: 16px;
+  align-items: center;
+  border-radius: 13px;
+}
+body.is-mobile .option:active { background: #f7f5ef; transform: none; }
+body.is-mobile .key { display: none; }
+
+body.is-mobile .actions { justify-content: stretch; gap: 0; margin-top: 2px; }
+body.is-mobile .actions .primary,
+body.is-mobile .actions .ghost { flex: 1; min-height: 50px; font-size: 16px; }
+
+body.is-mobile .explain { gap: 10px; }
+body.is-mobile .explain-word { font-size: 20px; }
+body.is-mobile .example { font-size: 13.5px; }
+body.is-mobile .example .en { font-size: 14px; }
+
+body.is-mobile .card { width: 100%; height: 44vh; min-height: 208px; max-height: 320px; }
+body.is-mobile .card-word { font-size: clamp(30px, 9vw, 40px); }
+body.is-mobile .card-trans { font-size: 16.5px; }
+body.is-mobile .card-sentence { font-size: 13px; }
+body.is-mobile .card-actions { width: 100%; gap: 8px; }
+body.is-mobile .card-actions .ghost { flex: 1; min-height: 50px; font-size: 14.5px; padding: 10px 8px; }
+
+body.is-mobile .spell { gap: 14px; }
+body.is-mobile .spell-trans { font-size: 20px; }
+body.is-mobile .spell-hint { font-size: 25px; letter-spacing: 5px; }
+body.is-mobile .spell-note { font-size: 11px; text-align: center; }
+body.is-mobile .spell-row { max-width: 100%; }
+body.is-mobile .spell-input { font-size: 20px; padding: 13px 14px; }
+body.is-mobile .spell-actions { width: 100%; gap: 10px; }
+body.is-mobile .spell-actions .primary { flex: 1; min-height: 50px; }
+body.is-mobile .spell-actions .ghost { min-height: 50px; }
+
+body.is-mobile .summary { gap: 14px; }
+body.is-mobile .score-ring { width: 122px; height: 122px; }
+body.is-mobile .score-inner b { font-size: 26px; }
+body.is-mobile .miss-list { max-height: 196px; }
+body.is-mobile .actions { flex-wrap: wrap; }
+
+body.is-mobile .wb-row { grid-template-columns: 1fr auto; gap: 8px; padding: 10px 13px; }
+body.is-mobile .wb-row .wb-miss { text-align: right; }
+body.is-mobile .wb-head h2 { font-size: 15px; }
+
+body.is-mobile .foot { font-size: 11px; padding: 0 2px; }
+body.is-mobile .foot-info { display: none; }
+body.is-mobile .foot-actions { width: 100%; justify-content: space-between; }
+body.is-mobile .foot-actions .ghost { flex: 1; padding: 9px 8px; font-size: 12.5px; min-height: 40px; }
+

@@ -16,6 +16,34 @@
   var levelTabs = document.getElementById('levelTabs');
   var modeTabs = document.getElementById('modeTabs');
   var footInfo = document.getElementById('footInfo');
+  var btnLayout = document.getElementById('btnLayout');
+
+  // ---------------- 版式：手机 / 电脑 ----------------
+  var layoutParam = null;
+  try { layoutParam = new URLSearchParams(location.search).get('m'); } catch (e) { layoutParam = null; }
+
+  function isMobileNow() {
+    if (layoutParam === '1') return true;
+    if (layoutParam === '0') return false;
+    return window.matchMedia('(max-width: 760px)').matches;
+  }
+
+  function applyLayout() {
+    var mobile = isMobileNow();
+    document.body.classList.toggle('is-mobile', mobile);
+    if (btnLayout) btnLayout.textContent = mobile ? '电脑版' : '手机版';
+  }
+
+  if (btnLayout) {
+    btnLayout.addEventListener('click', function () {
+      var target = document.body.classList.contains('is-mobile') ? '0' : '1';
+      location.href = location.pathname + '?m=' + target;
+    });
+  }
+
+  var mq = window.matchMedia('(max-width: 760px)');
+  if (mq.addEventListener) mq.addEventListener('change', applyLayout);
+  else if (mq.addListener) mq.addListener(applyLayout);
 
   // ---------------- 存储 ----------------
   function blankDB() {
@@ -355,7 +383,7 @@
         '<p class="spell-note">共 ' + letters + ' 个字母 · 首字母已给出，听发音或直接拼</p>' +
         '<div class="spell-row">' +
           '<input id="spellInput" class="spell-input" autocomplete="off" autocorrect="off" ' +
-            'autocapitalize="off" spellcheck="false" placeholder="输入英文拼写">' +
+            'autocapitalize="off" spellcheck="false" inputmode="latin" enterkeyhint="done" placeholder="输入英文拼写">' +
           '<button class="speak" data-speak="' + esc(w.w) + '" aria-label="发音">' + SPEAKER_SVG + '</button>' +
         '</div>' +
         '<div class="spell-actions" id="spellActions">' +
@@ -432,7 +460,7 @@
                 '<button class="speak" data-speak="' + esc(w.w) + '" aria-label="发音">' + SPEAKER_SVG + '</button>' +
                 (w.p ? '<span class="phon">/' + esc(w.p) + '/</span>' : '') +
               '</div>' +
-              '<span class="card-tip">点击卡片翻开释义</span>' +
+              '<span class="card-tip">点击翻面 · 左滑不认识 · 右滑认识</span>' +
             '</div>' +
             '<div class="card-face card-back">' +
               '<p class="card-back-word">' + esc(w.w) + '</p>' +
@@ -545,6 +573,27 @@
   }
 
   // ---------------- 事件 ----------------
+  // 手机端：词卡左右滑动标记（右滑=认识，左滑=不认识）
+  var touchStartInfo = null;
+  stage.addEventListener('touchstart', function (e) {
+    if (state.mode !== 'card' || state.view !== 'quiz') { touchStartInfo = null; return; }
+    var t = e.touches[0];
+    touchStartInfo = { x: t.clientX, y: t.clientY, time: Date.now() };
+  }, { passive: true });
+
+  stage.addEventListener('touchend', function (e) {
+    if (!touchStartInfo) return;
+    var t = e.changedTouches[0];
+    var dx = t.clientX - touchStartInfo.x;
+    var dy = t.clientY - touchStartInfo.y;
+    var dt = Date.now() - touchStartInfo.time;
+    touchStartInfo = null;
+    if (dt > 700) return;
+    if (e.target.closest && e.target.closest('.speak')) return;
+    if (Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+      markCard(dx > 0 ? 'ok' : 'bad');
+    }
+  }, { passive: true });
   stage.addEventListener('click', function (e) {
     var speakBtn = e.target.closest('[data-speak]');
     if (speakBtn && !e.target.closest('.option')) {
@@ -700,6 +749,7 @@
 
   // ---------------- 启动 ----------------
   function boot() {
+    applyLayout();
     if (!CET4.length && !CET6.length) {
       stage.innerHTML = '<div class="empty"><p>词库没有加载成功。</p><p style="font-size:12px">请确认 data/cet4.js 与 data/cet6.js 和本页面在同一目录下。</p></div>';
       return;
