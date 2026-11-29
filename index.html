@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>四六级单词练习</title>
+<meta name="description" content="四六级单词随机乱序练习：英译中、中译英、拼写听写、词卡速记，带音标、释义和例句。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232d6a55'/%3E%3Ctext x='32' y='43' font-family='Georgia,serif' font-size='27' fill='white' text-anchor='middle'%3EAa%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark">Aa</div>
+      <div class="brand-text">
+        <h1>四六级单词练习</h1>
+        <p>本地词库 · 随机乱序 · 进度只存在这台电脑</p>
+      </div>
+    </div>
+    <div class="tabs" id="levelTabs">
+      <button class="tab is-active" data-level="cet4">四级 <small>4544</small></button>
+      <button class="tab" data-level="cet6">六级 <small>3991</small></button>
+    </div>
+  </header>
+
+  <nav class="modes" id="modeTabs">
+    <button class="mode is-active" data-mode="en2zh">
+      <span class="mode-name">英译中</span>
+      <span class="mode-desc">看单词选释义</span>
+    </button>
+    <button class="mode" data-mode="zh2en">
+      <span class="mode-name">中译英</span>
+      <span class="mode-desc">看释义选单词</span>
+    </button>
+    <button class="mode" data-mode="spell">
+      <span class="mode-name">拼写听写</span>
+      <span class="mode-desc">听发音敲拼写</span>
+    </button>
+    <button class="mode" data-mode="card">
+      <span class="mode-name">词卡速记</span>
+      <span class="mode-desc">翻转卡片过词</span>
+    </button>
+  </nav>
+
+  <section class="panel" id="panel">
+    <div class="statsbar" id="statsbar"></div>
+    <div class="progress"><i id="progressBar"></i></div>
+    <main class="stage" id="stage"></main>
+  </section>
+
+  <footer class="foot">
+    <span id="footInfo" class="foot-info"></span>
+    <div class="foot-actions">
+      <button class="ghost" id="btnWrong">错题本</button>
+      <button class="ghost" id="btnReset">重置数据</button>
+    </div>
+  </footer>
+</div>
+
+<script src="words.js"></script>
+
+<script src="app.js"></script>
+</body>
+</html>
